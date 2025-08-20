@@ -1,0 +1,73 @@
+/* index.css */
+
+/* Light theme colors */
+:root {
+  --background: #F9FAFB;
+  --sidebar-bg: #FFFFFF;
+  --chat-window-bg: #FFFFFF;
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --accent-color: #2563EB;
+  --button-bg: #3B82F6;
+  --button-hover-bg: #1E40AF;
+  --input-bg: #F3F4F6;
+  --border-color: #E5E7EB;
+}
+
+/* Dark theme colors */
+[data-theme="dark"] {
+  --background: #121B2E;
+  --sidebar-bg: #1E2A47;
+  --chat-window-bg: #17223B;
+  --text-primary: #E4E9F0;
+  --text-secondary: #8B95A1;
+  --accent-color: #4E9AF1;
+  --button-bg: #3A70FF;
+  --button-hover-bg: #214FCE;
+  --input-bg: #334A78;
+  --border-color: #2D3B62;
+}
+
+/* Global base styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+.sidebar {
+  background-color: var(--sidebar-bg);
+}
+
+.chat-window {
+  background-color: var(--chat-window-bg);
+}
+
+button {
+  background-color: var(--button-bg);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--button-hover-bg);
+}
+
+input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem;
+  border-radius: 4px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+}
