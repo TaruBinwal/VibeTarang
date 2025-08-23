@@ -1,5 +1,5 @@
 /* index.css */
-
+@import "tailwindcss";
 /* Light theme colors */
 :root {
   --background: #F9FAFB;

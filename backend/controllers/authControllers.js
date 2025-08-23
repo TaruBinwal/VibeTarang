@@ -40,11 +40,15 @@ export const loginUser = async ( req, res) => {
     const {email , password} = req.body;
     //Find user by email 
      const user = await User.findOne({email});
-     if(!user) return res.status(400).json({ message: 'Invalid credentials'});
+     if(!user) {
+      console.log(`Validation failed: user not found for email ${email}`);
+      return res.status(400).json({ message: 'Invalid credentials'});}
      //Compare password hashes
 
      const isMatch = await bcrypt.compare(password,user.passwordHash);
-     if(!isMatch) return res.status(400).json({message:'Invalid credentials'});
+     if(!isMatch) {
+      console.log(`Login failed - incorrect password for user: ${email}`);
+      return res.status(400).json({message:'Invalid credentials'});}
 
      //Generate JWT token 
 
@@ -65,6 +69,7 @@ export const loginUser = async ( req, res) => {
 
 
   } catch (error) {
+    console.log(error.message);
   return  res.status(500).json({ error: error.message });
   }
 }

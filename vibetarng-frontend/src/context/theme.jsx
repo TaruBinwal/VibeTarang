@@ -1,7 +1,7 @@
 // // src/context/theme.js
 
-import { children, createContext, useEffect, useState } from "react";
-import { preview } from "vite";
+import { createContext, useEffect, useState } from "react";
+
 
 export const ThemeContext = createContext();
 export const ThemeProvider = ({children}) => {

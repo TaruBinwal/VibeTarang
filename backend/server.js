@@ -6,6 +6,7 @@ import morgan from 'morgan';
 import cors from "cors";
 import mongoose from 'mongoose';
 import userRoutes from './routes/user.js';
+import authRoutes from './routes/auth.js';
 
 dotenv.config();
 
@@ -24,6 +25,7 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 app.use("/api/users", userRoutes);
+app.use("/api/auth", authRoutes);
 // Socket.io setup
 
 
