@@ -7,6 +7,7 @@ export default function HomePage() {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeTab, setActiveTab] = useState("Chats");
+  
 
   // Background gradients for light and dark
   const gradientLight = "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)";
@@ -22,6 +23,31 @@ export default function HomePage() {
        navigate("/chat");
    // navigate("/register"); // Redirect to your registration route
   };
+  
+ 
+  //audioCall
+
+  const handleNewCallClick = () => {
+  // Send a random contact (can hardcode for demo)
+  const demoContact = {
+    name: "Demo User",
+    avatar: "https://i.pravatar.cc/150?u=demoUser",
+    // add any extra fields your screen expects
+  };
+  navigate("/audioCall", { state: { contact: demoContact } });
+};
+
+// check screnn for incoming call 
+
+const demoIncomingContact = {
+  name: "Alice Johnson",
+  avatar: "https://i.pravatar.cc/150?u=alicejohnson",
+  // add any other data as needed
+};
+
+const handleIncomingCallClick = () => {
+  navigate("/incomingAudioCall", { state: { contact: demoIncomingContact } });
+};
   return (
     <div
       className="min-h-screen flex flex-col"
@@ -265,7 +291,9 @@ export default function HomePage() {
                   }
                     onClick={() => {
             if (action === "New Chat") handleNewChatClick();
-            // You can add handlers for other buttons here
+             if (action === "New Call") handleNewCallClick();
+               if (action === "Create Group") handleIncomingCallClick();
+           
           }}
                 >
                   {action}
@@ -280,7 +308,7 @@ export default function HomePage() {
               fontWeight: "400",
             }}
           >
-            Welcome to your professional chat and calling app home page!
+           
           </div>
         </main>
       </div>
